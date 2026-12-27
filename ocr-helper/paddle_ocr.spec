@@ -81,6 +81,8 @@ a = Analysis(
         # scipy/skimage 已在上方显式 collect（anomaly_detection 需要），所以这里不再排除 scipy。
         'modelscope', 'transformers', 'timm', 'tensorboardX', 'uvicorn',
         'yt_dlp', 'websockets', 'curl_cffi', 'mutagen', 'brotli',
+        # 本机开发环境可能同时装有多个 Qt 绑定，Paddle OCR 不需要它们。
+        'PyQt5', 'PyQt6', 'PySide2', 'PySide6',
     ],
     noarchive=False,
 )
